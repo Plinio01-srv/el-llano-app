@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>El Llano</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#15232a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="El Llano">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  html, body { margin: 0; height: 100%; background: #15232a; overflow: hidden; }
+  #app { position: fixed; top: env(safe-area-inset-top, 0); left: 0; right: 0; bottom: 0; width: 100%; height: calc(100% - env(safe-area-inset-top, 0px)); border: 0; background: #f6f5f0; }
+  #splash { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: #fff; font-family: system-ui, -apple-system, sans-serif; color: #6b735f; transition: opacity .3s; }
+  #splash img { width: 132px; height: 132px; border-radius: 30px; box-shadow: 0 6px 20px rgba(0,0,0,.12); }
+  #splash.fuera { opacity: 0; pointer-events: none; }
+  #splash a { color: #4f7a2b; font-size: 14px; display: none; }
+</style>
+</head>
+<body>
+<iframe id="app" title="Recepción El Llano" allow="camera; microphone; clipboard-read; clipboard-write; geolocation; fullscreen"
+  src="https://script.google.com/macros/s/AKfycbwUj7wOIzxkHgun_otXtzzB2NTqCs4mMesXAs6gXxh_I_eooHkSh3dsbl0kIYY6FkfxGg/exec"></iframe>
+<div id="splash"><img src="icon-180.png" alt="El Llano"><span>Abriendo la app…</span>
+  <a id="directo" href="https://script.google.com/macros/s/AKfycbwUj7wOIzxkHgun_otXtzzB2NTqCs4mMesXAs6gXxh_I_eooHkSh3dsbl0kIYY6FkfxGg/exec" target="_top">¿No carga? Ábrela directo</a></div>
+<script>
+  var s = document.getElementById('splash');
+  document.getElementById('app').addEventListener('load', function () { setTimeout(function () { s.classList.add('fuera'); }, 400); });
+  setTimeout(function () { document.getElementById('directo').style.display = 'block'; }, 12000);
+</script>
+</body>
+</html>
